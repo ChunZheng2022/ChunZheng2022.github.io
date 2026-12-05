@@ -11,9 +11,11 @@ const script = fs.readFileSync(path.join(root, "photography/gallery.js"), "utf8"
 const zoomScript = fs.readFileSync(path.join(root, "photography/photo-zoom.js"), "utf8");
 const sample = (fields = {}) => ({ src: "images/sunset.jpg", alt: "Sunset over a lake", ...fields });
 
-async function gallery(t, entries, { supported = true, responseOk = true } = {}) {
-  const dom = new JSDOM(html, {
-    url: "https://chunzheng2022.github.io/photography/tianping-mountain/",
+async function gallery(t, entries, { supported = true, responseOk = true, slug = "tianping-mountain" } = {}) {
+  const albumHtml = slug === "tianping-mountain" ? html
+    : fs.readFileSync(path.join(root, "photography", slug, "index.html"), "utf8");
+  const dom = new JSDOM(albumHtml, {
+    url: `https://chunzheng2022.github.io/photography/${slug}/`,
     runScripts: "outside-only",
     pretendToBeVisual: true,
   });
@@ -304,30 +306,37 @@ test("failed full images disable zoom and display a readable status", async (t) 
   assert.match(g.query("#photo-load-status").textContent, /could not be loaded/);
 });
 
-test("the photography cover opens a separate album with matching photo count and navigation", (t) => {
+test("both Su Zhou covers open their own albums with matching titles, counts, and navigation", (t) => {
   const index = new JSDOM(fs.readFileSync(path.join(root, "photography/index.html"), "utf8"), {
     url: "https://chunzheng2022.github.io/photography/",
   });
   t.after(() => index.window.close());
-  const link = index.window.document.querySelector(".album-link");
-  assert.equal(link.href, "https://chunzheng2022.github.io/photography/tianping-mountain/");
   assert.equal(index.window.document.querySelector("dialog"), null, "cover navigation opens the album, not an image modal");
-  const photos = JSON.parse(fs.readFileSync(path.join(root, albumPath, "photos.json"), "utf8"));
-  assert.ok(photos.length > 0);
-  assert.match(link.textContent, new RegExp(`\\b${photos.length} photographs\\b`));
-  const album = new JSDOM(html, { url: link.href });
-  t.after(() => album.window.close());
-  assert.equal(album.window.document.querySelector("h1").textContent, "Tianping Mountain");
-  assert.match(album.window.document.querySelector(".gallery-heading p").textContent,
-    new RegExp(`\\b${photos.length} photographs\\b`));
-  assert.equal(album.window.document.querySelector(".gallery-nav-links a").href,
-    "https://chunzheng2022.github.io/photography/");
-  assert.equal(new Set(photos.map(p => p.src)).size, photos.length);
-  for (const file of [link.querySelector("img").src, ...photos.flatMap(p => [
-    new URL(p.src, link.href).href, new URL(p.thumbnail, link.href).href,
-  ])]) {
-    const local = path.join(root, new URL(file).pathname);
-    assert.ok(fs.existsSync(local), `Published image exists: ${local}`);
+  const links = index.window.document.querySelectorAll(".album-link");
+  assert.equal(links.length, 2);
+  for (const link of links) {
+    const relative = new URL(link.href).pathname;
+    const albumRoot = path.join(root, relative);
+    const photos = JSON.parse(fs.readFileSync(path.join(albumRoot, "photos.json"), "utf8"));
+    const title = link.querySelector(".album-title").textContent;
+    assert.match(title, /^Su Zhou · /);
+    assert.match(link.textContent, new RegExp(`\\b${photos.length} photographs\\b`));
+    const album = new JSDOM(fs.readFileSync(path.join(albumRoot, "index.html"), "utf8"), { url: link.href });
+    t.after(() => album.window.close());
+    assert.equal(album.window.document.querySelector("h1").textContent, title);
+    assert.equal(album.window.document.querySelector('link[rel="canonical"]').href, link.href);
+    assert.match(album.window.document.querySelector(".gallery-heading p").textContent,
+      new RegExp(`\\b${photos.length} photographs\\b`));
+    assert.equal(album.window.document.querySelector(".gallery-nav-links a").href,
+      "https://chunzheng2022.github.io/photography/");
+    assert.equal(new Set(photos.map(p => p.src)).size, photos.length);
+    assert.ok(photos.every(p => p.title === title));
+    for (const file of [link.querySelector("img").src, ...photos.flatMap(p => [
+      new URL(p.src, link.href).href, new URL(p.thumbnail, link.href).href,
+    ])]) {
+      const local = path.join(root, new URL(file).pathname);
+      assert.ok(fs.existsSync(local), `Published image exists: ${local}`);
+    }
   }
 });
 
@@ -350,5 +359,26 @@ test("real album data resolves all images from the nested page and keeps detail 
   assert.equal(g.query("#photo-zoom-level").textContent, "250%");
   g.click("#photo-next");
   assert.equal(g.query("#photo-counter").textContent, `${(replacement + 1) % photos.length + 1} of ${photos.length}`);
+  assert.equal(g.query("#photo-zoom-level").textContent, "Fit");
+});
+
+test("Tiger Hill loads its 20 photos, shows prefixed credits, and supports zoom and wrapped navigation", async (t) => {
+  const photos = JSON.parse(fs.readFileSync(path.join(root, "photography/tiger-hill/photos.json"), "utf8"));
+  assert.equal(photos.length, 20);
+  const g = await gallery(t, photos, { slug: "tiger-hill" });
+  const z = zoomSurface(g);
+  assert.equal(g.document.querySelectorAll(".gallery-link").length, 20);
+  g.click(".gallery-link");
+  assert.equal(g.query("#photo-full").src,
+    "https://chunzheng2022.github.io/photography/images/tiger-hill/tiger-hill-0729.jpg");
+  assert.equal(g.query("#photo-title").textContent, "Su Zhou · Tiger Hill");
+  assert.equal(g.query("#photo-copyright").textContent, "© Chunzheng Li");
+  assert.equal(g.query("#photo-counter").textContent, "1 of 20");
+  loadPhoto(g);
+  g.click(z.viewport, { clientX: 220, clientY: 130 });
+  assert.equal(g.query("#photo-zoom-level").textContent, "250%");
+  g.click("#photo-previous");
+  assert.equal(g.query("#photo-counter").textContent, "20 of 20");
+  assert.match(g.query("#photo-full").src, /tiger-hill-0765\.jpg$/);
   assert.equal(g.query("#photo-zoom-level").textContent, "Fit");
 });

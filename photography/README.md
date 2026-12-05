@@ -1,6 +1,13 @@
 # Photography albums
 
-The photography homepage at https://chunzheng2022.github.io/photography/ lists album covers. Click **Tianping Mountain** to open its 35 photographs at https://chunzheng2022.github.io/photography/tianping-mountain/ . The photographs were selected from the user's November 28, 2026 visit to Suzhou. Selection and export details are in [the collection notes](../docs/photography/tianping-mountain-20261128.md).
+The photography homepage at https://chunzheng2022.github.io/photography/ lists album covers, newest first:
+
+| Album | Photographs | Date | Page and manifest folder | Image folder |
+| --- | --- | --- | --- | --- |
+| [Su Zhou · Tiger Hill](https://chunzheng2022.github.io/photography/tiger-hill/) | 20 | December 5, 2026 | `photography/tiger-hill/` | `photography/images/tiger-hill/` |
+| [Su Zhou · Tianping Mountain](https://chunzheng2022.github.io/photography/tianping-mountain/) | 35 | November 28, 2026 | `photography/tianping-mountain/` | `photography/images/tianping-mountain/` |
+
+Both album names use the user's requested **Su Zhou** prefix. Selection and export details are in the [Tiger Hill notes](../docs/photography/tiger-hill-20261205.md) and [Tianping Mountain notes](../docs/photography/tianping-mountain-20261128.md).
 
 ## Add photos to Tianping Mountain
 
@@ -29,7 +36,7 @@ On desktop, hovering over a thumbnail reveals its title and copyright in white o
 
 The viewer starts with the whole photograph fitted to the screen. Click a point in the photo to zoom to 2.5× around that detail; drag to explore, then click again or choose **Fit photo** to restore the whole image. The mouse wheel and touch pinch adjust zoom between 1× and 4×. Keyboard `+`/`-` change zoom, `0` restores the whole image, and arrow keys pan while zoomed or move between photos while fitted. **Previous**/**Next** always change photos and reset zoom. Escape or Close exits. These controls magnify the full web image (`src`), not the thumbnail; they do not synthesize additional detail. No framework or build command is needed.
 
-The screenshots and images of the reference website are design references and are not included as photographs in this collection.
+The screenshots and images of the reference website are design references and are not included as photographs in these collections. Both albums use the same 900-pixel previews, 2560-pixel full images, copyright overlays, and detail-zoom viewer.
 
 ## Add another album
 
