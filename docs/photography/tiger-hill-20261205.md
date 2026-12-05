@@ -8,11 +8,11 @@ All **55 JPG photographs** were visually reviewed in three contact sheets, follo
 
 | Order | Source JPG | Subject and selection reason |
 | --- | --- | --- |
-| 1 | DSC_0729.JPG | Orange lakeside trees, reflections, and boats; cover and opening photograph. |
+| 1 | DSC_0729.JPG | Orange lakeside trees, reflections, and boats; opening photograph. |
 | 2 | DSC_0742.JPG | White stone arch bridge framed by darker trunks. |
 | 3 | DSC_0728.JPG | Sunlit trunks, lily pads, and vertical reflections. |
 | 4 | DSC_0723.JPG | Bands of blue sky, autumn trees, and lake water. |
-| 5 | DSC_0722.JPG | Thatched pavilion roof; geometric and material detail. |
+| 5 | DSC_0722.JPG | Thatched pavilion roof; geometric and material detail. User-selected album cover. |
 | 6 | DSC_0721.JPG | Reeds and shallow water beside a wooden platform. |
 | 7 | DSC_0724.JPG | Open blue water with small boats; a wider, quieter view. |
 | 8 | DSC_0726.JPG | Orange treetops against blue sky; warm-cool contrast. |
@@ -38,6 +38,7 @@ All **55 JPG photographs** were visually reviewed in three contact sheets, follo
 - Full images total **25.87 MB**, previews **3.24 MB**. The manifest includes separate full/preview paths and dimensions, keeping the grid small while the viewer loads larger images on demand.
 - Titles, headings, and cover labels use **Su Zhou · Tiger Hill** / **Su Zhou · Tianping Mountain**, with **© Chunzheng Li**. Tianping Mountain keeps all 35 photographs and their order. Its URLs and image files are preserved.
 - Both albums share the existing hover credits, native dialog viewer, click-point zoom, dragging, wheel/pinch zoom, and keyboard controls.
+- After publication, the user selected **DSC_0722.JPG**, the wooden pavilion beneath blue sky, as the album cover. The cover now uses its existing 900-pixel preview. The twenty-photo viewing order is unchanged.
 
 ## Validation
 
